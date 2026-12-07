@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Bernice &amp; Co</title>
+  <meta name="description" content="Contact Bernice &amp; Co with questions or to discuss a custom order.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">
+        <img src="images/logo.png" alt="Bernice &amp; Co" width="56" height="54">
+        <span>Bernice &amp; Co</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop/index.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="page-title">
+        <h1>Contact Bernice &amp; Co</h1>
+        <p>Have a question or want to discuss a custom order? Get in touch by phone or email.</p>
+      </div>
+
+      <section>
+        <h2>We’d love to hear from you</h2>
+        <div class="contact-methods">
+          <div class="contact-method">
+            <a class="btn" href="tel:+15085621751">Call (508) 562-1751</a>
+            <button class="copy-btn" type="button" data-copy="(508) 562-1751" data-copy-label="Phone number">Copy number</button>
+          </div>
+          <div class="contact-method">
+            <a class="btn" href="mailto:sam@berniceandcompany.com">Email sam@berniceandcompany.com</a>
+            <button class="copy-btn" type="button" data-copy="sam@berniceandcompany.com" data-copy-label="Email address">Copy email</button>
+          </div>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 Bernice &amp; Co</div>
+  </footer>
+
+  <script>
+    const copyStatus = document.getElementById("copy-status");
+
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const label = button.dataset.copyLabel;
+
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          copyStatus.textContent = `${label} copied to clipboard.`;
+        } catch (error) {
+          copyStatus.textContent = `Could not copy the ${label.toLowerCase()}. Please select and copy it manually.`;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
